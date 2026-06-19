@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Real-Time Weather Dashboard">
+    <title>Weather Dashboard</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="header-left">
+                <h1>WeatherDash</h1>
+                <div id="datetime" class="datetime">--:--:--</div>
+            </div>
+            <div class="header-right">
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+                    <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-sun hidden"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <section class="search-section">
+                <form id="search-form" class="search-form">
+                    <input type="text" id="city-input" placeholder="Enter city name..." required autocomplete="off">
+                    <button type="submit" class="search-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    </button>
+                </form>
+                <div id="error-message" class="error-message hidden">City not found. Please try again.</div>
+                
+                <div class="recent-searches">
+                    <h3>Recent Searches</h3>
+                    <ul id="history-list">
+                        <!-- History items injected here -->
+                    </ul>
+                </div>
+            </section>
+
+            <section class="weather-section">
+                <div id="loading" class="loading-container hidden">
+                    <div class="spinner"></div>
+                    <p>Fetching weather data...</p>
+                </div>
+
+                <div id="weather-card" class="weather-card hidden">
+                    <div class="weather-main">
+                        <h2 id="city-name" class="city-name">City Name</h2>
+                        <div class="weather-temp-container">
+                            <img id="weather-icon" class="weather-icon" src="" alt="Weather Icon">
+                            <div class="temp-wrapper">
+                                <span id="temperature" class="temperature">0</span>
+                                <span class="temp-unit">°C</span>
+                            </div>
+                        </div>
+                        <p id="weather-description" class="weather-description">Condition</p>
+                    </div>
+                    
+                    <div class="weather-details">
+                        <div class="detail-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-droplet"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+                            <div class="detail-info">
+                                <span class="detail-title">Humidity</span>
+                                <span id="humidity" class="detail-value">0%</span>
+                            </div>
+                        </div>
+                        <div class="detail-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-wind"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path></svg>
+                            <div class="detail-info">
+                                <span class="detail-title">Wind Speed</span>
+                                <span id="wind-speed" class="detail-value">0 m/s</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
